@@ -7,7 +7,16 @@ on:
 jobs:
   test:
     timeout-minutes: 60
+    environment: qa
     runs-on: ubuntu-latest
+
+    env:
+      TEST_ENV: qa
+      APP_BASE_URL: ${{ secrets.BASE_URL }}
+      APP_USERNAME: ${{ secrets.USERNAME }}
+      APP_PASSWORD: ${{ secrets.PASSWORD }}
+      CI: true
+      
     steps:
     - uses: actions/checkout@v4
     - uses: actions/setup-node@v4
