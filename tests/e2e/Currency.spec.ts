@@ -18,4 +18,5 @@ test.describe('Verify currency',() =>{
         await currencyPage.selectCurrency('INR');
         await currencyPage.verifyDropdownValue('INR');
     })
+    
 })
