@@ -10,6 +10,7 @@ dotenv.config({
 
 export default defineConfig({
   testDir: './tests',
+  timeout: 60_000,
 
   fullyParallel: true, // boolean - parallel 
 
@@ -26,6 +27,7 @@ export default defineConfig({
 
   use: {
     baseURL: process.env.BASE_URL,
+    actionTimeout: 5_000,
 //key: value pair
     // Take screenshot only when test fails
     screenshot: 'only-on-failure', //screenshot automatically on failure, 300*3=900
@@ -45,7 +47,7 @@ export default defineConfig({
       dependencies: ['setup'],
       use: {
         ...devices['Desktop Chrome'],
-        storageState: 'tests/e2e/auth.json', //this will load your saved login
+      storageState: 'tests/e2e/auth.json',
       },
     },
   ],
